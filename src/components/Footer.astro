@@ -1,7 +1,7 @@
 ---
 import Logo from "./Logo.astro";
 import { useTranslations, type Lang } from "@/i18n/ui";
-import { POOL, EXPLORERS, SOCIALS, SITE } from "@/data/pool";
+import { POOL, EXPLORERS, SOCIALS, RESOURCES, SITE } from "@/data/pool";
 
 interface Props {
   lang: Lang;
@@ -47,6 +47,7 @@ const t = useTranslations(lang);
         <li><a class="text-muted transition-colors duration-150 hover:text-text" href={EXPLORERS.cexplorer} rel="noopener">Cexplorer</a></li>
         <li><a class="text-muted transition-colors duration-150 hover:text-text" href={EXPLORERS.adapools} rel="noopener">ADAPools</a></li>
         <li><a class="text-muted transition-colors duration-150 hover:text-text" href={EXPLORERS.koios} rel="noopener">Koios API</a></li>
+        <li><a class="text-muted transition-colors duration-150 hover:text-text" href={RESOURCES.guild} rel="noopener">{t.footer.guild}</a></li>
       </ul>
     </div>
     <div>

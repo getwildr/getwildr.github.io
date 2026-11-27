@@ -21,6 +21,18 @@ export const EXPLORERS = {
 
 export const ETERNL = "https://eternl.io";
 
+export const RESOURCES = {
+  guild: "https://cardano-community.github.io/guild-operators/",
+} as const;
+
+export const VERITREE = {
+  impactHub: "https://impact.veritree.com/impact-hub/cardano",
+  // fingerprint CIP-14 de l'actif arbre acheté par l'opérateur (preuve on-chain)
+  proof: "https://pool.pm/asset1y0at2fjxp3n3e2cchhry0cy672z5dghty33xlt",
+} as const;
+
+export const cardanoscanBlock = (hash: string) => `https://cardanoscan.io/block/${hash}`;
+
 export const SOCIALS = {
   telegram: "https://t.me/getwildr",
   bluesky: "https://bsky.app/profile/getwildr.bsky.social",

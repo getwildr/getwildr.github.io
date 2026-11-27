@@ -10,6 +10,8 @@ export type PoolMetrics = {
   fixedCost: number; // ADA
   blocks: number;
   lastBlockEpoch: number | null;
+  lastBlockHash: string | null;
+  lastBlockTime: number | null; // unix s
   epoch: number;
   saturation: number; // %
   fetchedAt: string; // ISO
@@ -35,7 +37,7 @@ export async function fetchPoolMetrics(): Promise<PoolMetrics | null> {
       }),
       fetch(`${KOIOS}/tip`, { signal: AbortSignal.timeout(15000) }),
       fetch(
-        `${KOIOS}/pool_blocks?_pool_bech32=${POOL.bech32}&order=epoch_no.desc&limit=1`,
+        `${KOIOS}/pool_blocks?_pool_bech32=${POOL.bech32}&select=epoch_no,block_hash,block_time&order=epoch_no.desc&limit=1`,
         { signal: AbortSignal.timeout(15000) },
       ),
     ]);
@@ -43,7 +45,7 @@ export async function fetchPoolMetrics(): Promise<PoolMetrics | null> {
     const info = (await infoR.json()) as PoolInfo[];
     const tip = (await tipR.json()) as { epoch_no: number }[];
     const blocks = blocksR.ok
-      ? ((await blocksR.json()) as { epoch_no: number }[])
+      ? ((await blocksR.json()) as { epoch_no: number; block_hash: string; block_time: number }[])
       : [];
     if (!info?.[0] || !tip?.[0]) return null;
     return {
@@ -53,6 +55,8 @@ export async function fetchPoolMetrics(): Promise<PoolMetrics | null> {
       fixedCost: Number(info[0].fixed_cost) / 1e6,
       blocks: info[0].block_count,
       lastBlockEpoch: blocks[0]?.epoch_no ?? null,
+      lastBlockHash: blocks[0]?.block_hash ?? null,
+      lastBlockTime: blocks[0]?.block_time ?? null,
       epoch: tip[0].epoch_no,
       saturation: info[0].live_saturation,
       fetchedAt: new Date().toISOString(),
@@ -65,7 +69,19 @@ export async function fetchPoolMetrics(): Promise<PoolMetrics | null> {
 export function formatMetrics(m: PoolMetrics, lang: string) {
   const nf = (v: number, digits = 0) =>
     new Intl.NumberFormat(lang, { maximumFractionDigits: digits }).format(v);
+  const ago = Math.max(0, m.epoch - (m.lastBlockEpoch ?? m.epoch));
+  const agoLabel = lang.startsWith("fr")
+    ? `il y a ${ago} epoch${ago > 1 ? "s" : ""} (~${ago * 5} jours)`
+    : `${ago} epoch${ago > 1 ? "s" : ""} ago (~${ago * 5} days)`;
+  const dateLabel = m.lastBlockTime
+    ? new Date(m.lastBlockTime * 1000).toLocaleDateString(
+        lang === "fr" ? "fr-FR" : "en-GB",
+        { day: "numeric", month: "short", year: "numeric" },
+      )
+    : "—";
   return {
+    lastBlockDate: dateLabel,
+    lastBlockAgo: agoLabel,
     liveStake: nf(m.liveStake),
     delegators: nf(m.delegators),
     margin: `${nf(m.margin, m.margin % 1 ? 2 : 0)} %`,

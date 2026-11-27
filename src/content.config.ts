@@ -24,6 +24,8 @@ const causes = defineCollection({
     status: z.string(),
     link: z.string().url().optional(),
     linkLabel: z.string().optional(),
+    proofLink: z.string().url().optional(),
+    proofLabel: z.string().optional(),
   }),
 });
 

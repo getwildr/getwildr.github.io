@@ -48,6 +48,10 @@ export const ui = {
       rosCardCta: "Lire l'explication",
       saturationNote:
         "Très loin de la saturation : à ce stade, chaque ADA délégué compte pour la décentralisation du réseau.",
+      lastBlockCardTitle: "Dernier bloc produit",
+      lastBlockCardText:
+        "Même à faible stake, la loterie peut frapper : voici le dernier bloc minté par WILDR, vérifiable on-chain.",
+      lastBlockCardCta: "Voir le bloc sur Cardanoscan",
     },
     model: {
       id: "model",
@@ -118,6 +122,9 @@ export const ui = {
         ["Gouvernance", "Vote DRep du compte de récompenses délégué à Eternl (eternl.io)"],
       ],
       verifyTitle: "Vérifiez par vous-même",
+      toolsTitle: "Outils & communauté",
+      toolsCexplorer: "Cexplorer — explorateur complet (paramètres, epochs, actifs)",
+      toolsGuild: "Guild Operators — guides officiels des SPO (node, P2P, sécurité)",
       verifyLinks: [
         "Cardanoscan — pool, relais, blocs",
         "Cexplorer — paramètres epoch par epoch",
@@ -183,6 +190,7 @@ export const ui = {
       veritreeText:
         "L'opérateur de WILDR a personnellement soutenu le projet VERITREE (reforestation vérifiée on-chain sur Cardano) en achetant des tokens arbre : 1 ADA = 1 arbre planté, géolocalisé et suivi. Ce soutien relève de l'opérateur, pas du pool — le mécanisme de reverse donation voté par les délégateurs sera documenté ici dès son activation. Le détail vérifiable (montant, date, transaction) sera publié sur cette page.",
       veritreeLinkLabel: "VERITREE × Cardano — impact hub",
+      veritreeProofLabel: "Preuve on-chain de l'actif arbre (fingerprint)",
     },
     legal: {
       title: "Mentions légales",
@@ -204,6 +212,7 @@ export const ui = {
       poolId: "Pool ID",
       meta: "meta.json (CIP-6)",
       explorers: "Explorateurs",
+      guild: "Guild Operators — guides SPO",
       socials: "Communauté",
       disclaimer:
         "Site informatif, sans conseil financier. WILDR n'est affilié ni à IOHK / Input Output, ni à Emurgo, ni à la Cardano Foundation.",
@@ -267,6 +276,10 @@ export const ui = {
       rosCardCta: "Read the explanation",
       saturationNote:
         "Far from saturation: at this stage, every delegated ADA counts toward network decentralization.",
+      lastBlockCardTitle: "Last block minted",
+      lastBlockCardText:
+        "Even at low stake, the lottery can strike: here is the last block minted by WILDR, verifiable on-chain.",
+      lastBlockCardCta: "View the block on Cardanoscan",
     },
     model: {
       id: "model",
@@ -337,6 +350,9 @@ export const ui = {
         ["Governance", "Reward account DRep vote delegated to Eternl (eternl.io)"],
       ],
       verifyTitle: "Verify it yourself",
+      toolsTitle: "Tools & community",
+      toolsCexplorer: "Cexplorer — full-featured explorer (parameters, epochs, assets)",
+      toolsGuild: "Guild Operators — official SPO guides (node, P2P, security)",
       verifyLinks: [
         "Cardanoscan — pool, relays, blocks",
         "Cexplorer — epoch-by-epoch parameters",
@@ -402,6 +418,7 @@ export const ui = {
       veritreeText:
         "The WILDR operator personally supported the VERITREE project (on-chain verified reforestation on Cardano) by buying tree tokens: 1 ADA = 1 planted tree, geo-tagged and monitored. This is the operator's own contribution, not the pool's — the delegator-voted reverse donation mechanism will be documented here once active. The verifiable details (amount, date, transaction) will be published on this page.",
       veritreeLinkLabel: "VERITREE × Cardano — impact hub",
+      veritreeProofLabel: "On-chain proof of the tree asset (fingerprint)",
     },
     legal: {
       title: "Legal notice",
@@ -422,6 +439,7 @@ export const ui = {
       poolId: "Pool ID",
       meta: "meta.json (CIP-6)",
       explorers: "Explorers",
+      guild: "Guild Operators — SPO guides",
       socials: "Community",
       disclaimer:
         "Informational site, not financial advice. WILDR is not affiliated with IOHK / Input Output, Emurgo, or the Cardano Foundation.",

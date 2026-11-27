@@ -1,6 +1,6 @@
 ---
 import { useTranslations, type Lang } from "@/i18n/ui";
-import { EXPLORERS } from "@/data/pool";
+import { EXPLORERS, cardanoscanBlock } from "@/data/pool";
 import { fetchPoolMetrics, formatMetrics } from "@/lib/metrics.server";
 
 interface Props {
@@ -71,7 +71,7 @@ const cards = [
       <a class="font-semibold text-accent hover:underline" href={EXPLORERS.cardanoscan} rel="noopener">{t.metrics.linkExplorer}</a>
     </p>
 
-    <div data-reveal class="mt-6 grid gap-3 md:grid-cols-2">
+    <div data-reveal class="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
       <a
         href={`#${t.yield.id}`}
         class="card-link block rounded-lg border border-accent/30 bg-bg p-5 no-underline"
@@ -82,6 +82,32 @@ const cards = [
       </a>
       <div class="card-link rounded-lg border border-line bg-bg p-5">
         <p class="text-sm leading-relaxed text-muted">{t.metrics.saturationNote}</p>
+      </div>
+      <div class="card-link rounded-lg border border-line bg-bg p-5">
+        <h3 class="font-display text-lg font-semibold text-text">{t.metrics.lastBlockCardTitle}</h3>
+        <p class="tnum mt-1.5 font-display text-xl font-semibold text-accent">
+          {formatted ? (
+            <span data-metric="lastBlockDate">{formatted.lastBlockDate}</span>
+          ) : (
+            <span data-metric="lastBlockDate" class="skeleton inline-block min-w-[6ch] rounded px-1" aria-hidden="true">&nbsp;</span>
+          )}
+        </p>
+        <p class="tnum mt-0.5 text-sm text-muted">
+          {formatted ? (
+            <span data-metric="lastBlockAgo">{formatted.lastBlockAgo}</span>
+          ) : (
+            <span data-metric="lastBlockAgo" class="skeleton inline-block min-w-[10ch] rounded px-1" aria-hidden="true">&nbsp;</span>
+          )}
+        </p>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{t.metrics.lastBlockCardText}</p>
+        <a
+          data-metric-link="block"
+          href={serverMetrics?.lastBlockHash ? cardanoscanBlock(serverMetrics.lastBlockHash) : EXPLORERS.cardanoscan}
+          rel="noopener"
+          class="mt-2 inline-block text-sm font-semibold text-accent hover:underline"
+        >
+          {t.metrics.lastBlockCardCta} ↗
+        </a>
       </div>
     </div>
   </div>

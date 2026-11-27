@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import Logo from "./Logo.astro";
 import MetricsDashboard from "./MetricsDashboard.astro";
 import { useTranslations, type Lang } from "@/i18n/ui";
-import { POOL, EXPLORERS, SOCIALS, ETERNL } from "@/data/pool";
+import { POOL, EXPLORERS, SOCIALS, ETERNL, RESOURCES } from "@/data/pool";
 
 interface Props {
   lang: Lang;
@@ -136,6 +136,13 @@ const wallets = ["Eternl", "Yoroi", "Lace", "Daedalus", "Ledger", "Trezor"];
                 </a>
               )
             }
+            {
+              c.data.proofLink && (
+                <a class="mt-1 block text-xs text-muted underline hover:text-text" href={c.data.proofLink} rel="noopener">
+                  {c.data.proofLabel ?? c.data.proofLink} ↗
+                </a>
+              )
+            }
           </article>
         ))
       }
@@ -172,7 +179,7 @@ const wallets = ["Eternl", "Yoroi", "Lace", "Daedalus", "Ledger", "Trezor"];
         ))
       }
     </dl>
-    <div data-reveal class="mt-8 grid gap-4 md:grid-cols-2">
+    <div data-reveal class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       <div class="rounded-lg border border-line bg-bg p-6">
         <h3 class="font-display text-base font-semibold text-text">{t.infra.verifyTitle}</h3>
         <ul class="mt-3 space-y-2 text-sm">
@@ -185,6 +192,13 @@ const wallets = ["Eternl", "Yoroi", "Lace", "Daedalus", "Ledger", "Trezor"];
       <div class="rounded-lg border border-line bg-bg p-6">
         <h3 class="font-display text-base font-semibold text-text">{t.infra.pledgeTitle}</h3>
         <p class="mt-2 text-sm leading-relaxed text-muted">{t.infra.pledgeText}</p>
+      </div>
+      <div class="rounded-lg border border-line bg-bg p-6">
+        <h3 class="font-display text-base font-semibold text-text">{t.infra.toolsTitle}</h3>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a class="text-accent hover:underline" href={EXPLORERS.cexplorer} rel="noopener">{t.infra.toolsCexplorer}</a></li>
+          <li><a class="text-accent hover:underline" href={RESOURCES.guild} rel="noopener">{t.infra.toolsGuild}</a></li>
+        </ul>
       </div>
     </div>
   </div>

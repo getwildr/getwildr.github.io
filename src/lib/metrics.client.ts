@@ -20,6 +20,8 @@ type Metrics = {
   fixedCost: number;
   blocks: number;
   lastBlockEpoch: number | null;
+  lastBlockHash: string | null;
+  lastBlockTime: number | null;
   epoch: number;
   saturation: number;
 };
@@ -52,7 +54,7 @@ async function fetchMetrics(): Promise<Metrics> {
   const info = (await infoR.json()) as PoolInfo[];
   const tip = (await tipR.json()) as { epoch_no: number }[];
   const blocks = blocksR.ok
-    ? ((await blocksR.json()) as { epoch_no: number }[])
+    ? ((await blocksR.json()) as { epoch_no: number; block_hash: string; block_time: number }[])
     : [];
   if (!info?.[0] || !tip?.[0]) throw new Error("empty");
   const data: Metrics = {
@@ -62,6 +64,8 @@ async function fetchMetrics(): Promise<Metrics> {
     fixedCost: Number(info[0].fixed_cost) / 1e6,
     blocks: info[0].block_count,
     lastBlockEpoch: blocks[0]?.epoch_no ?? null,
+    lastBlockHash: blocks[0]?.block_hash ?? null,
+    lastBlockTime: blocks[0]?.block_time ?? null,
     epoch: tip[0].epoch_no,
     saturation: info[0].live_saturation,
   };
@@ -100,6 +104,32 @@ function render(m: Metrics, lang: string) {
   );
   set("epoch", fmt(lang, m.epoch));
   set("saturation", `${fmt(lang, m.saturation, 2)} %`);
+  // carte "dernier bloc produit"
+  set(
+    "lastBlockDate",
+    m.lastBlockTime
+      ? new Date(m.lastBlockTime * 1000).toLocaleDateString(
+          lang.startsWith("fr") ? "fr-FR" : "en-GB",
+          { day: "numeric", month: "short", year: "numeric" },
+        )
+      : "—",
+  );
+  set(
+    "lastBlockAgo",
+    m.lastBlockEpoch === null
+      ? "—"
+      : lang.startsWith("fr")
+        ? `epoch ${fmt(lang, m.lastBlockEpoch)} · il y a ${ago} epoch${ago > 1 ? "s" : ""} (~${ago * 5} jours)`
+        : `epoch ${fmt(lang, m.lastBlockEpoch)} · ${ago} epoch${ago > 1 ? "s" : ""} ago (~${ago * 5} days)`,
+  );
+  if (m.lastBlockHash) {
+    document
+      .querySelectorAll<HTMLAnchorElement>("[data-metric-link='block']")
+      .forEach((a) => {
+        a.href = `https://cardanoscan.io/block/${m.lastBlockHash}`;
+        a.classList.remove("skeleton");
+      });
+  }
   const note = document.querySelector<HTMLElement>("[data-metrics-note]");
   if (note && note.dataset.liveLabel) note.textContent = note.dataset.liveLabel;
 }
