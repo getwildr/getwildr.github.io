@@ -1,6 +1,6 @@
 ---
 import { useTranslations, type Lang } from "@/i18n/ui";
-import { EXPLORERS, poolPmBlock } from "@/data/pool";
+import { EXPLORERS, poolPmPool } from "@/data/pool";
 import { fetchPoolMetrics, formatMetrics } from "@/lib/metrics.server";
 
 interface Props {
@@ -48,11 +48,7 @@ const cards = [
       {
         cards.map((c) => (
           <a
-            href={
-              c.key === "lastBlock" && serverMetrics?.lastBlockHash
-                ? poolPmBlock(serverMetrics.lastBlockHash)
-                : EXPLORERS.cardanoscan
-            }
+            href={c.key === "lastBlock" ? EXPLORERS.poolPm : EXPLORERS.cexplorer}
             data-metric-link={c.key === "lastBlock" ? "blockCard" : undefined}
             rel="noopener"
             class="card-link block rounded-lg border border-line bg-bg p-4 no-underline"
@@ -73,7 +69,7 @@ const cards = [
 
     <p data-metrics-unavailable hidden class="mt-4 rounded-lg border border-clay/40 bg-clay/10 px-4 py-3 text-sm text-text">
       {t.metrics.unavailable}{" "}
-      <a class="font-semibold text-accent hover:underline" href={EXPLORERS.cardanoscan} rel="noopener">{t.metrics.linkExplorer}</a>
+      <a class="font-semibold text-accent hover:underline" href={EXPLORERS.cexplorer} rel="noopener">{t.metrics.linkExplorer}</a>
     </p>
 
     <div data-reveal class="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -107,7 +103,7 @@ const cards = [
         <p class="mt-2 text-sm leading-relaxed text-muted">{t.metrics.lastBlockCardText}</p>
         <a
           data-metric-link="block"
-          href={serverMetrics?.lastBlockHash ? poolPmBlock(serverMetrics.lastBlockHash) : EXPLORERS.cardanoscan}
+          href={EXPLORERS.poolPm}
           rel="noopener"
           class="mt-2 inline-block text-sm font-semibold text-accent hover:underline"
         >

@@ -11,12 +11,11 @@ export const POOL = {
 export const KOIOS = "https://api.koios.rest/api/v1";
 
 export const EXPLORERS = {
-  cardanoscan: `https://cardanoscan.io/pool/${POOL.hex}`,
   cexplorer: `https://cexplorer.io/pool/${POOL.bech32}`,
-  adapools: `https://adapools.org/pool/${POOL.hex}`,
   koios: `https://koios.rest/`,
+  poolPm: `https://pool.pm/${POOL.bech32}`,
   // DRep Eternl auquel le compte de récompenses du pool a délégué son vote (vérifié on-chain via Koios)
-  drep: "https://cardanoscan.io/drep/drep1y29h2q6cst2pvkl2sqqvf5ljcy36uv7pmy482xnczddzgqshus24w",
+  drep: "https://cexplorer.io/drep/drep1y29h2q6cst2pvkl2sqqvf5ljcy36uv7pmy482xnczddzgqshus24w",
 } as const;
 
 export const ETERNL = "https://eternl.io";
@@ -31,7 +30,7 @@ export const VERITREE = {
   proof: "https://pool.pm/asset1y0at2fjxp3n3e2cchhry0cy672z5dghty33xlt",
 } as const;
 
-export const poolPmBlock = (hash: string) => `https://pool.pm/block/${hash}`;
+export const poolPmPool = `https://pool.pm/${POOL.bech32}`;
 
 export const SOCIALS = {
   telegram: "https://t.me/getwildr",

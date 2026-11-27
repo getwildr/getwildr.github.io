@@ -122,14 +122,13 @@ function render(m: Metrics, lang: string) {
         ? `epoch ${fmt(lang, m.lastBlockEpoch)} · il y a ${ago} epoch${ago > 1 ? "s" : ""} (~${ago * 5} jours)`
         : `epoch ${fmt(lang, m.lastBlockEpoch)} · ${ago} epoch${ago > 1 ? "s" : ""} ago (~${ago * 5} days)`,
   );
-  if (m.lastBlockHash) {
-    document
-      .querySelectorAll<HTMLAnchorElement>("[data-metric-link='block'], [data-metric-link='blockCard']")
-      .forEach((a) => {
-        a.href = `https://pool.pm/block/${m.lastBlockHash}`;
-        a.classList.remove("skeleton");
-      });
-  }
+  // les liens "dernier bloc" pointent vers la page pool de pool.pm (stable, pas de 404)
+  document
+    .querySelectorAll<HTMLAnchorElement>("[data-metric-link='block'], [data-metric-link='blockCard']")
+    .forEach((a) => {
+      a.href = `https://pool.pm/${POOL.bech32}`;
+      a.classList.remove("skeleton");
+    });
   const note = document.querySelector<HTMLElement>("[data-metrics-note]");
   if (note && note.dataset.liveLabel) note.textContent = note.dataset.liveLabel;
 }

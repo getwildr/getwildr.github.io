@@ -41,8 +41,8 @@ export const ui = {
       perEpoch: "/ epoch",
       epochsAgo: (n: number) => `il y a ${n} epoch${n > 1 ? "s" : ""}`,
       unavailable:
-        "Données momentanément indisponibles. Consultez Cardanoscan pour l'état réel du pool.",
-      linkExplorer: "Voir sur Cardanoscan",
+        "Données momentanément indisponibles. Consultez Cexplorer pour l'état réel du pool.",
+      linkExplorer: "Voir sur Cexplorer",
       rosCardTitle: "Pourquoi le rendement affiche 0 % ?",
       rosCardText:
         "À notre niveau de stake, la loterie de slots produit statistiquement très peu de blocs. Explication complète dans la section dédiée.",
@@ -52,7 +52,7 @@ export const ui = {
       lastBlockCardTitle: "Dernier bloc produit",
       lastBlockCardText:
         "Même à faible stake, la loterie peut frapper : voici le dernier bloc minté par WILDR, vérifiable on-chain.",
-      lastBlockCardCta: "Voir le bloc sur pool.pm",
+      lastBlockCardCta: "Voir le pool et ses blocs sur pool.pm",
     },
     model: {
       id: "model",
@@ -127,11 +127,11 @@ export const ui = {
       toolsCexplorer: "Cexplorer — explorateur complet (paramètres, epochs, actifs)",
       toolsGuild: "Guild Operators — guides officiels des SPO (node, P2P, sécurité)",
       verifyLinks: [
-        "Cardanoscan — pool, relais, blocs",
+        "Cexplorer — pool, relais, blocs",
         "Cexplorer — paramètres epoch par epoch",
-        "ADAPools — historique & saturation",
+        "pool.pm — pool & blocs mintés",
       ],
-      drepLink: "Vote DRep du pool (Eternl) — Cardanoscan",
+      drepLink: "Vote DRep du pool (Eternl) — Cexplorer",
       pledgeTitle: "Pledge",
       pledgeText:
         "6 000 ADA de pledge déclarés, et un live pledge réellement détenu par l'opérateur (lu en direct ci-dessus). Nous affichons les deux chiffres : le pledge déclaré sera aligné publiquement le moment venu.",
@@ -178,7 +178,7 @@ export const ui = {
         "État actuel : engagement, mécanisme en cours de construction avec la communauté. Aucun don n'a été effectué à ce jour. Lorsqu'il le sera, chaque don sera publié ici avec sa date, son montant, l'organisation bénéficiaire et le hash de la transaction, vérifiable sur un explorateur.",
       historyTitle: "Historique du pool",
       historyText:
-        "Les paramètres du pool (marge, coût fixe, pledge, nombre de blocs) sont lisibles epoch par epoch via l'API Koios et sur Cardanoscan. Rien n'est modifiable rétroactivement.",
+        "Les paramètres du pool (marge, coût fixe, pledge, nombre de blocs) sont lisibles epoch par epoch via l'API Koios et sur Cexplorer. Rien n'est modifiable rétroactivement.",
       changelogTitle: "Changelog infrastructure",
       changelogText:
         "Les mises à jour majeures (version du nœud, changement de relais, incident) seront consignées ici, avec date et description.",
@@ -270,8 +270,8 @@ export const ui = {
       perEpoch: "/ epoch",
       epochsAgo: (n: number) => `${n} epoch${n > 1 ? "s" : ""} ago`,
       unavailable:
-        "Data temporarily unavailable. Check Cardanoscan for the pool's real state.",
-      linkExplorer: "View on Cardanoscan",
+        "Data temporarily unavailable. Check Cexplorer for the pool's real state.",
+      linkExplorer: "View on Cexplorer",
       rosCardTitle: "Why does the yield show 0%?",
       rosCardText:
         "At our stake level, the slot lottery statistically produces very few blocks. Full explanation in the dedicated section below.",
@@ -281,7 +281,7 @@ export const ui = {
       lastBlockCardTitle: "Last block minted",
       lastBlockCardText:
         "Even at low stake, the lottery can strike: here is the last block minted by WILDR, verifiable on-chain.",
-      lastBlockCardCta: "View the block on pool.pm",
+      lastBlockCardCta: "See the pool and its blocks on pool.pm",
     },
     model: {
       id: "model",
@@ -356,11 +356,11 @@ export const ui = {
       toolsCexplorer: "Cexplorer — full-featured explorer (parameters, epochs, assets)",
       toolsGuild: "Guild Operators — official SPO guides (node, P2P, security)",
       verifyLinks: [
-        "Cardanoscan — pool, relays, blocks",
+        "Cexplorer — pool, relays, blocks",
         "Cexplorer — epoch-by-epoch parameters",
-        "ADAPools — history & saturation",
+        "pool.pm — pool & minted blocks",
       ],
-      drepLink: "Pool DRep vote (Eternl) — Cardanoscan",
+      drepLink: "Pool DRep vote (Eternl) — Cexplorer",
       pledgeTitle: "Pledge",
       pledgeText:
         "6,000 ADA declared pledge, and a live pledge actually held by the operator (read live on the homepage). We show both numbers: the declared pledge will be publicly aligned when the time comes.",
@@ -407,7 +407,7 @@ export const ui = {
         "Current state: a commitment, mechanism being built with the community. No donation has been made to date. When it is, each donation will be published here with its date, amount, recipient organization and transaction hash, verifiable on any explorer.",
       historyTitle: "Pool history",
       historyText:
-        "Pool parameters (margin, fixed cost, pledge, block count) are readable epoch by epoch via the Koios API and on Cardanoscan. Nothing can be changed retroactively.",
+        "Pool parameters (margin, fixed cost, pledge, block count) are readable epoch by epoch via the Koios API and on Cexplorer. Nothing can be changed retroactively.",
       changelogTitle: "Infrastructure changelog",
       changelogText:
         "Major updates (node version, relay changes, incidents) will be logged here, with date and description.",
