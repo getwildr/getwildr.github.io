@@ -48,7 +48,12 @@ const cards = [
       {
         cards.map((c) => (
           <a
-            href={EXPLORERS.cardanoscan}
+            href={
+              c.key === "lastBlock" && serverMetrics?.lastBlockHash
+                ? poolPmBlock(serverMetrics.lastBlockHash)
+                : EXPLORERS.cardanoscan
+            }
+            data-metric-link={c.key === "lastBlock" ? "blockCard" : undefined}
             rel="noopener"
             class="card-link block rounded-lg border border-line bg-bg p-4 no-underline"
           >

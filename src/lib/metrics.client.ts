@@ -124,7 +124,7 @@ function render(m: Metrics, lang: string) {
   );
   if (m.lastBlockHash) {
     document
-      .querySelectorAll<HTMLAnchorElement>("[data-metric-link='block']")
+      .querySelectorAll<HTMLAnchorElement>("[data-metric-link='block'], [data-metric-link='blockCard']")
       .forEach((a) => {
         a.href = `https://pool.pm/block/${m.lastBlockHash}`;
         a.classList.remove("skeleton");
