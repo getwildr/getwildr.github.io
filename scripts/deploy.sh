@@ -20,6 +20,9 @@ echo "==> copie du build sur main"
 rsync -a --delete --exclude ".git" "$REPO_DIR/dist/" "$WORKTREE/"
 
 cd "$WORKTREE"
+# identité git requise pour le commit (absente sur les runners CI)
+git config user.name "${GIT_USER_NAME:-wildr-deploy}"
+git config user.email "${GIT_USER_EMAIL:-wildr-deploy@users.noreply.github.com}"
 git add -A
 if git diff --cached --quiet; then
   echo "==> aucun changement, rien à déployer"
