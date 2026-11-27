@@ -1,0 +1,69 @@
+---
+import Logo from "./Logo.astro";
+import { useTranslations, type Lang } from "@/i18n/ui";
+import { POOL, EXPLORERS, SOCIALS, SITE } from "@/data/pool";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<footer class="border-t border-line bg-surface">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-4">
+    <div>
+      <div class="flex items-center gap-2.5 text-text">
+        <Logo class="h-7 w-7 text-accent" />
+        <span class="font-display text-lg font-700 tracking-tight">WILDR</span>
+      </div>
+      <p class="mt-3 text-sm text-muted">{POOL.tagline}</p>
+      <p class="mt-4 text-xs leading-relaxed text-muted">{t.footer.disclaimer}</p>
+    </div>
+    <div>
+      <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-muted">{t.footer.poolId}</h2>
+      <button
+        type="button"
+        data-copy={POOL.bech32}
+        class="mt-3 block w-full break-all rounded border border-line bg-bg px-2.5 py-2 text-left font-mono text-xs text-text transition-colors duration-150 hover:border-accent-dim"
+        title={t.misc.copy}
+      >
+        {POOL.bech32}
+      </button>
+      <button
+        type="button"
+        data-copy={POOL.hex}
+        class="mt-2 block w-full break-all rounded border border-line bg-bg px-2.5 py-2 text-left font-mono text-xs text-muted transition-colors duration-150 hover:border-accent-dim"
+        title={t.misc.copy}
+      >
+        {POOL.hex}
+      </button>
+      <a class="mt-3 inline-block text-xs text-accent hover:underline" href={POOL.metaUrl}>{t.footer.meta}</a>
+    </div>
+    <div>
+      <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-muted">{t.footer.explorers}</h2>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a class="text-muted transition-colors duration-150 hover:text-text" href={EXPLORERS.cardanoscan} rel="noopener">Cardanoscan</a></li>
+        <li><a class="text-muted transition-colors duration-150 hover:text-text" href={EXPLORERS.cexplorer} rel="noopener">Cexplorer</a></li>
+        <li><a class="text-muted transition-colors duration-150 hover:text-text" href={EXPLORERS.adapools} rel="noopener">ADAPools</a></li>
+        <li><a class="text-muted transition-colors duration-150 hover:text-text" href={EXPLORERS.koios} rel="noopener">Koios API</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-muted">{t.footer.socials}</h2>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a class="text-muted transition-colors duration-150 hover:text-text" href={SOCIALS.telegram} rel="noopener">Telegram</a></li>
+        <li><a class="text-muted transition-colors duration-150 hover:text-text" href={SOCIALS.bluesky} rel="noopener">Bluesky</a></li>
+        <li><a class="text-muted transition-colors duration-150 hover:text-text" href={SOCIALS.x} rel="noopener">X / Twitter</a></li>
+        <li><a class="text-muted transition-colors duration-150 hover:text-text" href={SOCIALS.github} rel="noopener">{t.footer.sources}</a></li>
+      </ul>
+      <p class="mt-4 text-xs text-muted">{t.footer.madeWith}</p>
+    </div>
+  </div>
+  <div class="border-t border-line py-4 text-center text-xs text-muted">
+    © {new Date().getFullYear()} WILDR — {SITE}
+  </div>
+  <script>
+    import "@/lib/clipboard.client";
+  </script>
+</footer>

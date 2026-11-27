@@ -1,0 +1,52 @@
+---
+import Logo from "./Logo.astro";
+import { useTranslations, type Lang } from "@/i18n/ui";
+import { SITE } from "@/data/pool";
+
+interface Props {
+  lang: Lang;
+  path: string; // chemin sans préfixe de locale, ex. "/" ou "/transparence/"
+  page: "home" | "sub";
+}
+const { lang, path, page } = Astro.props;
+const t = useTranslations(lang);
+const otherLang: Lang = lang === "fr" ? "en" : "fr";
+const otherHref = lang === "fr" ? `${SITE}/en${path}` : `${SITE}${path}`;
+const home = lang === "fr" ? "/" : "/en/";
+const anchor = (id: string) => (page === "home" ? `#${id}` : `${home}#${id}`);
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5">
+    <a href={home} class="flex items-center gap-2.5 text-text" aria-label="WILDR — home">
+      <Logo class="h-8 w-8 text-accent" />
+      <span class="font-display text-lg font-700 tracking-tight">WILDR</span>
+      <span class="hidden text-xs uppercase tracking-[0.2em] text-muted sm:inline">pool</span>
+    </a>
+    <nav class="ml-auto flex items-center gap-1 overflow-x-auto" aria-label="Main">
+      <a class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text" href={anchor(t.model.id)}>{t.nav.model}</a>
+      <a class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text" href={anchor(t.yield.id)}>{t.nav.yield}</a>
+      <a class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text" href={anchor(t.causes.id)}>{t.nav.causes}</a>
+      <a class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text" href={anchor(t.infra.id)}>{t.nav.infra}</a>
+      <a class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text" href={anchor(t.delegate.id)}>{t.nav.delegate}</a>
+      <a class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text" href={anchor(t.faq.id)}>{t.nav.faq}</a>
+      <a class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text" href={lang === "fr" ? "/transparence/" : "/en/transparence/"}>{t.nav.transparency}</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a
+        href={otherHref}
+        class="rounded border border-line px-2 py-1 text-xs uppercase tracking-wider text-muted transition-colors duration-150 hover:border-accent-dim hover:text-text"
+        hreflang={otherLang}
+        lang={otherLang}
+      >
+        {otherLang}
+      </a>
+      <a
+        href={anchor(t.delegate.id)}
+        class="hidden rounded bg-accent px-3 py-1.5 text-sm font-semibold text-bg transition-colors duration-150 hover:bg-accent-dim sm:inline-block"
+      >
+        {t.nav.cta}
+      </a>
+    </div>
+  </div>
+</header>

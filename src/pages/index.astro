@@ -1,0 +1,18 @@
+---
+import Layout from "@/components/Layout.astro";
+import Home from "@/components/Home.astro";
+import { useTranslations } from "@/i18n/ui";
+
+const lang = "fr" as const;
+const t = useTranslations(lang);
+---
+
+<Layout
+  lang={lang}
+  path="/"
+  page="home"
+  title="WILDR — Financez ce qui vous tient à cœur · Stake pool Cardano à marge 0 %"
+  description="WILDR est un stake pool Cardano à marge 0 %, opéré 24/7 et vérifiable on-chain. La part opérateur est destinée aux causes votées par les délégateurs. Vos ADA ne sont jamais bloqués."
+>
+  <Home lang={lang} />
+</Layout>

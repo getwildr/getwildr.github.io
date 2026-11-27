@@ -1,0 +1,52 @@
+---
+import Layout from "@/components/Layout.astro";
+import { useTranslations } from "@/i18n/ui";
+import { POOL, EXPLORERS } from "@/data/pool";
+
+const lang = "fr" as const;
+const t = useTranslations(lang);
+---
+
+<Layout
+  lang={lang}
+  path="/transparence/"
+  page="sub"
+  title="Transparence — WILDR Staking Pool"
+  description="État du mécanisme de dons, historique on-chain vérifiable, changelog infrastructure et métadonnées CIP-6 du pool WILDR."
+>
+  <section class="mx-auto max-w-3xl px-5 py-20">
+    <p class="text-xs font-semibold uppercase tracking-[0.22em] text-accent">WILDR</p>
+    <h1 class="mt-2 font-display text-4xl font-bold tracking-tight">{t.transparency.title}</h1>
+    <p class="mt-4 leading-relaxed text-muted">{t.transparency.intro}</p>
+
+    <div class="mt-10 space-y-10">
+      <section data-reveal>
+        <h2 class="font-display text-xl font-semibold text-text">{t.transparency.donationsTitle}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{t.transparency.donationsText}</p>
+      </section>
+      <section data-reveal>
+        <h2 class="font-display text-xl font-semibold text-text">{t.transparency.historyTitle}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{t.transparency.historyText}</p>
+        <ul class="mt-3 space-y-1.5 text-sm">
+          <li><a class="text-accent hover:underline" href={EXPLORERS.cardanoscan} rel="noopener">Cardanoscan — blocs & paramètres du pool</a></li>
+          <li><a class="text-accent hover:underline" href={`${EXPLORERS.koios}`} rel="noopener">Koios API — historique epoch par epoch</a></li>
+          <li><a class="text-accent hover:underline" href={EXPLORERS.adapools} rel="noopener">ADAPools — ROS & saturation</a></li>
+        </ul>
+      </section>
+      <section data-reveal>
+        <h2 class="font-display text-xl font-semibold text-text">{t.transparency.changelogTitle}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{t.transparency.changelogText}</p>
+      </section>
+      <section data-reveal>
+        <h2 class="font-display text-xl font-semibold text-text">{t.transparency.metaTitle}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{t.transparency.metaText}</p>
+        <p class="mt-2 break-all rounded border border-line bg-surface px-3 py-2 font-mono text-xs text-muted">{POOL.metaHash}</p>
+        <p class="mt-2 text-sm"><a class="text-accent hover:underline" href={POOL.metaUrl}>{POOL.metaUrl}</a></p>
+      </section>
+      <section data-reveal>
+        <h2 class="font-display text-xl font-semibold text-text">{t.transparency.pledgeTitle}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{t.transparency.pledgeText}</p>
+      </section>
+    </div>
+  </section>
+</Layout>

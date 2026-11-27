@@ -1,0 +1,104 @@
+---
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/inter";
+import "@/styles/global.css";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import { useTranslations, type Lang } from "@/i18n/ui";
+import { POOL, SITE, SOCIALS } from "@/data/pool";
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  path: string; // ex. "/", "/transparence/"
+  page?: "home" | "sub";
+  ogImage?: string;
+}
+const { title, description, lang, path, page = "home", ogImage = "/assets/og.png" } = Astro.props;
+const t = useTranslations(lang);
+const canonical = lang === "fr" ? `${SITE}${path}` : `${SITE}/en${path}`;
+const hrefFr = `${SITE}${path}`;
+const hrefEn = `${SITE}/en${path}`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: POOL.name,
+  url: SITE,
+  logo: `${SITE}/assets/logo64.png`,
+  description: POOL.tagline,
+  sameAs: [SOCIALS.telegram, SOCIALS.bluesky, SOCIALS.x, SOCIALS.github],
+  identifier: [
+    { "@type": "PropertyValue", propertyID: "poolIdBech32", value: POOL.bech32 },
+    { "@type": "PropertyValue", propertyID: "poolIdHex", value: POOL.hex },
+    { "@type": "PropertyValue", propertyID: "ticker", value: POOL.ticker },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B0F0E" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr-FR" href={hrefFr} />
+    <link rel="alternate" hreflang="en-US" href={hrefEn} />
+    <link rel="alternate" hreflang="x-default" href={hrefFr} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/assets/logo64.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={POOL.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${SITE}${ogImage}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${SITE}${ogImage}`} />
+    <meta name="robots" content="index, follow" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-bg"
+    >
+      {t.misc.skip}
+    </a>
+    <Header lang={lang} path={path} page={page} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      // reveal on scroll (IntersectionObserver, respecte prefers-reduced-motion)
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const els = document.querySelectorAll("[data-reveal]");
+      if (reduce || !("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-visible");
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { threshold: 0.12 },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

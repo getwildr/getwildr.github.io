@@ -1,0 +1,28 @@
+name: build & deploy
+
+on:
+  push:
+    branches: [source]
+  workflow_dispatch:
+  schedule:
+    # refresh des métriques Koios toutes les 6 h (les epochs durent 5 jours)
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run deploy

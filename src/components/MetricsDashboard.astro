@@ -1,0 +1,91 @@
+---
+import { useTranslations, type Lang } from "@/i18n/ui";
+import { EXPLORERS } from "@/data/pool";
+import { fetchPoolMetrics, formatMetrics } from "@/lib/metrics.server";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Valeurs lues via Koios au moment du build (le client tente une mise à jour live ensuite)
+const serverMetrics = await fetchPoolMetrics();
+const formatted = serverMetrics ? formatMetrics(serverMetrics, lang) : null;
+const fetchedLabel = serverMetrics
+  ? t.metrics.fetchedAt(serverMetrics.epoch, new Date(serverMetrics.fetchedAt).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US"))
+  : "";
+
+const cards = [
+  { key: "liveStake", label: t.metrics.labels.liveStake, unit: t.metrics.ada },
+  { key: "delegators", label: t.metrics.labels.delegators, unit: "" },
+  { key: "margin", label: t.metrics.labels.margin, unit: "" },
+  { key: "fixedCost", label: t.metrics.labels.fixedCost, unit: `${t.metrics.ada}${t.metrics.perEpoch}` },
+  { key: "blocks", label: t.metrics.labels.blocks, unit: "" },
+  { key: "lastBlock", label: t.metrics.labels.lastBlock, unit: "" },
+  { key: "epoch", label: t.metrics.labels.epoch, unit: "" },
+  { key: "saturation", label: t.metrics.labels.saturation, unit: "" },
+] as const;
+---
+
+<section id="metrics" class="border-b border-line bg-surface" aria-labelledby="metrics-title">
+  <div class="mx-auto max-w-6xl px-5 py-16">
+    <div data-reveal>
+      <h2 id="metrics-title" class="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+        {t.metrics.title}
+      </h2>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{t.metrics.sub}</p>
+      <p data-metrics-note data-live-label={t.metrics.liveNote} class="tnum mt-2 text-xs text-muted">
+        {formatted ? fetchedLabel : ""}
+      </p>
+    </div>
+
+    <div
+      data-metrics
+      data-has-server-data={serverMetrics ? "1" : "0"}
+      class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4"
+    >
+      {
+        cards.map((c) => (
+          <a
+            href={EXPLORERS.cardanoscan}
+            rel="noopener"
+            class="card-link block rounded-lg border border-line bg-bg p-4 no-underline"
+          >
+            <p class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted">{c.label}</p>
+            <p class="tnum mt-2 font-display text-xl font-semibold text-text sm:text-2xl">
+              {formatted ? (
+                <span data-metric={c.key}>{formatted[c.key as keyof typeof formatted]}</span>
+              ) : (
+                <span data-metric={c.key} class="skeleton inline-block min-w-[3ch] rounded px-1" aria-hidden="true">&nbsp;</span>
+              )}
+            </p>
+            {c.unit && <p class="mt-0.5 text-xs text-muted">{c.unit}</p>}
+          </a>
+        ))
+      }
+    </div>
+
+    <p data-metrics-unavailable hidden class="mt-4 rounded-lg border border-clay/40 bg-clay/10 px-4 py-3 text-sm text-text">
+      {t.metrics.unavailable}{" "}
+      <a class="font-semibold text-accent hover:underline" href={EXPLORERS.cardanoscan} rel="noopener">{t.metrics.linkExplorer}</a>
+    </p>
+
+    <div data-reveal class="mt-6 grid gap-3 md:grid-cols-2">
+      <a
+        href={`#${t.yield.id}`}
+        class="card-link block rounded-lg border border-accent/30 bg-bg p-5 no-underline"
+      >
+        <h3 class="font-display text-lg font-semibold text-accent">{t.metrics.rosCardTitle}</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-muted">{t.metrics.rosCardText}</p>
+        <p class="mt-3 text-sm font-semibold text-text">{t.metrics.rosCardCta} →</p>
+      </a>
+      <div class="card-link rounded-lg border border-line bg-bg p-5">
+        <p class="text-sm leading-relaxed text-muted">{t.metrics.saturationNote}</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    import "@/lib/metrics.client";
+  </script>
+</section>

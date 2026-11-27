@@ -1,0 +1,27 @@
+{
+  "name": "wildr-site",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site statique du stake pool Cardano WILDR — Astro + Tailwind, déployé sur getwildr.github.io (branche main = build, branche source = code).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "deploy": "bash scripts/deploy.sh"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.6.0",
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/space-grotesk": "^5.2.10",
+    "astro": "^5.15.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.5",
+    "@tailwindcss/vite": "^4.1.16",
+    "lighthouse": "^13.0.1",
+    "tailwindcss": "^4.1.16",
+    "typescript": "^5.9.3"
+  }
+}

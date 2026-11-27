@@ -1,0 +1,41 @@
+---
+import Layout from "@/components/Layout.astro";
+import { useTranslations } from "@/i18n/ui";
+
+const lang = "fr" as const;
+const t = useTranslations(lang);
+---
+
+<Layout
+  lang={lang}
+  path="/legal/"
+  page="sub"
+  title="Mentions légales — WILDR Staking Pool"
+  description="Éditeur, hébergement, confidentialité et avertissement (non-conseil financier) du site du stake pool WILDR."
+>
+  <section class="mx-auto max-w-3xl px-5 py-20">
+    <h1 class="font-display text-4xl font-bold tracking-tight">{t.legal.title}</h1>
+    <div class="mt-10 space-y-10">
+      <section data-reveal>
+        <h2 class="font-display text-xl font-semibold text-text">{t.legal.editorTitle}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{t.legal.editorText}</p>
+      </section>
+      <section data-reveal>
+        <h2 class="font-display text-xl font-semibold text-text">{t.legal.hostTitle}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{t.legal.hostText}</p>
+      </section>
+      <section data-reveal>
+        <h2 class="font-display text-xl font-semibold text-text">{t.legal.privacyTitle}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{t.legal.privacyText}</p>
+      </section>
+      <section data-reveal class="rounded-lg border border-clay/40 bg-clay/10 p-6">
+        <h2 class="font-display text-xl font-semibold text-clay-text">{t.legal.disclaimerTitle}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-text">{t.legal.disclaimerText}</p>
+      </section>
+      <section data-reveal>
+        <h2 class="font-display text-xl font-semibold text-text">{t.legal.metaTitle}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{t.legal.metaText}</p>
+      </section>
+    </div>
+  </section>
+</Layout>

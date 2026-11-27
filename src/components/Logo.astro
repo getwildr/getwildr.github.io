@@ -1,0 +1,23 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = "h-8 w-8" } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 64 64"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role="img"
+  aria-label="WILDR"
+>
+  <!-- profil de rhinocéros, trait fin -->
+  <path d="M6 42 C6 31 12 25 22 23 L38 21 C44 21 48 23 50 27 L58 23 L52 31 L56 33 L50 37 C50 43 46 47 40 47 L12 47 Z" />
+  <path d="M30 23 L34 16 L39 22" />
+  <circle cx="44" cy="29" r="1.6" fill="currentColor" stroke="none" />
+</svg>
