@@ -98,6 +98,12 @@ body {
   }
 }
 
+/* ---- scrollspy : lien de nav actif (proximity) ---- */
+header a.nav-link[aria-current="true"] {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
 /* ---- burger menu ---- */
 #nav-toggle .bar {
   transition:

@@ -192,6 +192,10 @@ export const ui = {
         "L'opérateur de WILDR a personnellement soutenu le projet VERITREE (reforestation vérifiée on-chain sur Cardano) en achetant des tokens arbre : 1 ADA = 1 arbre planté, géolocalisé et suivi. Ce soutien relève de l'opérateur, pas du pool — le mécanisme de reverse donation voté par les délégateurs sera documenté ici dès son activation. Le détail vérifiable (montant, date, transaction) sera publié sur cette page.",
       veritreeLinkLabel: "VERITREE × Cardano — impact hub",
       veritreeProofLabel: "Preuve on-chain de l'actif arbre (fingerprint)",
+      tftpTitle: "Team for the Planet",
+      tftpText:
+        "L'opérateur de WILDR est sociétaire (actionnaire) de Team for the Planet, entreprise à mission qui consacre 100 % de ses bénéfices à la lutte contre le dérèglement climatique. C'est un soutien personnel de l'opérateur, hors mécanisme de dons du pool (qui sera documenté ici dès son activation).",
+      tftpLinkLabel: "teamfortheplanet.org",
     },
     legal: {
       title: "Mentions légales",
@@ -421,6 +425,10 @@ export const ui = {
         "The WILDR operator personally supported the VERITREE project (on-chain verified reforestation on Cardano) by buying tree tokens: 1 ADA = 1 planted tree, geo-tagged and monitored. This is the operator's own contribution, not the pool's — the delegator-voted reverse donation mechanism will be documented here once active. The verifiable details (amount, date, transaction) will be published on this page.",
       veritreeLinkLabel: "VERITREE × Cardano — impact hub",
       veritreeProofLabel: "On-chain proof of the tree asset (fingerprint)",
+      tftpTitle: "Team for the Planet",
+      tftpText:
+        "The WILDR operator is a shareholder (sociétaire) of Team for the Planet, a mission-driven company that dedicates 100% of its profits to fighting climate change. This is the operator's personal commitment, separate from the pool's donation mechanism (documented here once active).",
+      tftpLinkLabel: "teamfortheplanet.org",
     },
     legal: {
       title: "Legal notice",
