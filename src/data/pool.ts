@@ -15,7 +15,11 @@ export const EXPLORERS = {
   cexplorer: `https://cexplorer.io/pool/${POOL.bech32}`,
   adapools: `https://adapools.org/pool/${POOL.hex}`,
   koios: `https://koios.rest/`,
+  // DRep Eternl auquel le compte de récompenses du pool a délégué son vote (vérifié on-chain via Koios)
+  drep: "https://cardanoscan.io/drep/drep1y29h2q6cst2pvkl2sqqvf5ljcy36uv7pmy482xnczddzgqshus24w",
 } as const;
+
+export const ETERNL = "https://eternl.io";
 
 export const SOCIALS = {
   telegram: "https://t.me/getwildr",

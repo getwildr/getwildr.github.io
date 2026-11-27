@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import Logo from "./Logo.astro";
 import MetricsDashboard from "./MetricsDashboard.astro";
 import { useTranslations, type Lang } from "@/i18n/ui";
-import { POOL, EXPLORERS, SOCIALS } from "@/data/pool";
+import { POOL, EXPLORERS, SOCIALS, ETERNL } from "@/data/pool";
 
 interface Props {
   lang: Lang;
@@ -18,7 +18,7 @@ const causeEntries = (
   await getCollection("causes", ({ data }) => data.lang === lang)
 ).sort((a, b) => a.data.order - b.data.order);
 
-const wallets = ["Yoroi", "Eternl", "Lace", "Daedalus", "Ledger", "Trezor"];
+const wallets = ["Eternl", "Yoroi", "Lace", "Daedalus", "Ledger", "Trezor"];
 ---
 
 <!-- ======================= HERO ======================= -->
@@ -129,6 +129,13 @@ const wallets = ["Yoroi", "Eternl", "Lace", "Daedalus", "Ledger", "Trezor"];
             <h4 class="mt-1.5 font-display text-lg font-semibold text-text">{c.data.title}</h4>
             <p class="mt-2 text-sm leading-relaxed text-muted">{c.data.description}</p>
             <p class="mt-3 text-xs text-muted">{c.data.status}</p>
+            {
+              c.data.link && (
+                <a class="mt-3 inline-block text-sm font-semibold text-accent hover:underline" href={c.data.link} rel="noopener">
+                  {c.data.linkLabel ?? c.data.link} ↗
+                </a>
+              )
+            }
           </article>
         ))
       }
@@ -169,9 +176,10 @@ const wallets = ["Yoroi", "Eternl", "Lace", "Daedalus", "Ledger", "Trezor"];
       <div class="rounded-lg border border-line bg-bg p-6">
         <h3 class="font-display text-base font-semibold text-text">{t.infra.verifyTitle}</h3>
         <ul class="mt-3 space-y-2 text-sm">
-          <li><a class="text-accent hover:underline" href={EXPLORERS.cardanoscan} rel="noopener">Cardanoscan — pool, relais, blocs</a></li>
-          <li><a class="text-accent hover:underline" href={EXPLORERS.cexplorer} rel="noopener">Cexplorer — paramètres epoch par epoch</a></li>
-          <li><a class="text-accent hover:underline" href={EXPLORERS.adapools} rel="noopener">ADAPools — historique & saturation</a></li>
+          <li><a class="text-accent hover:underline" href={EXPLORERS.cardanoscan} rel="noopener">{t.infra.verifyLinks[0]}</a></li>
+          <li><a class="text-accent hover:underline" href={EXPLORERS.cexplorer} rel="noopener">{t.infra.verifyLinks[1]}</a></li>
+          <li><a class="text-accent hover:underline" href={EXPLORERS.adapools} rel="noopener">{t.infra.verifyLinks[2]}</a></li>
+          <li><a class="text-accent hover:underline" href={EXPLORERS.drep} rel="noopener">{t.infra.drepLink}</a></li>
         </ul>
       </div>
       <div class="rounded-lg border border-line bg-bg p-6">
@@ -199,6 +207,18 @@ const wallets = ["Yoroi", "Eternl", "Lace", "Daedalus", "Ledger", "Trezor"];
         ))
       }
     </ol>
+    <div data-reveal class="mt-8 max-w-3xl rounded-lg border border-accent/50 bg-accent/5 p-6">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{t.delegate.recommendedEyebrow}</p>
+      <h3 class="mt-1 font-display text-lg font-semibold text-text">{t.delegate.recommendedTitle}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-muted">{t.delegate.recommendedText}</p>
+      <a
+        href={ETERNL}
+        rel="noopener"
+        class="mt-4 inline-block rounded bg-accent px-4 py-2.5 text-sm font-semibold text-bg transition-colors duration-150 hover:bg-accent-dim"
+      >
+        {t.delegate.recommendedCta} ↗
+      </a>
+    </div>
     <div data-reveal class="mt-8 max-w-3xl">
       <p class="text-xs font-semibold uppercase tracking-[0.18em] text-muted">{t.delegate.poolIdLabel}</p>
       <button
@@ -212,7 +232,19 @@ const wallets = ["Yoroi", "Eternl", "Lace", "Daedalus", "Ledger", "Trezor"];
     <div data-reveal class="mt-8 max-w-3xl">
       <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-muted">{t.delegate.walletsTitle}</h3>
       <ul class="mt-3 flex flex-wrap gap-2">
-        {wallets.map((w) => <li class="rounded-full border border-line bg-surface px-3 py-1 text-sm text-muted">{w}</li>)}
+        {
+          wallets.map((w) => (
+            <li
+              class={
+                w === "Eternl"
+                  ? "rounded-full border border-accent/60 bg-accent/10 px-3 py-1 text-sm font-semibold text-accent"
+                  : "rounded-full border border-line bg-surface px-3 py-1 text-sm text-muted"
+              }
+            >
+              {w}
+            </li>
+          ))
+        }
       </ul>
     </div>
     <aside data-reveal class="mt-8 max-w-3xl rounded-lg border border-clay/40 bg-clay/10 p-6">

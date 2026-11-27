@@ -95,7 +95,7 @@ export const ui = {
       intro:
         "WILDR existe pour donner un sens au staking. La marge étant à 0 %, la part opérateur — lorsque le pool produira des récompenses — sera reversée à des organisations choisies par les délégateurs.",
       status:
-        "État actuel : engagement, mécanisme en construction avec la communauté. Aucun don n'a été effectué à ce jour ; tout sera publié sur la page Transparence.",
+        "État actuel : mécanisme en cours de construction avec la communauté ; aucun don effectué par le pool à ce jour. Chaque don sera publié avec son hash de transaction sur la page Transparence.",
       themesTitle: "Les thèmes retenus",
       proposeTitle: "Une organisation à proposer ?",
       proposeText:
@@ -112,11 +112,18 @@ export const ui = {
         ["Block producer", "1 nœud, mainnet"],
         ["Relais", "1 relais + topologie P2P"],
         ["Monitoring", "24/7"],
-        ["Hébergement", "Bare-metal, Paris, France"],
+        ["Hébergement", "Bare-metal, Toulouse, France"],
+        ["Opérateur", "Solo, basé à Toulouse (FR)"],
         ["Clés", "Clés froides, sauvegardes hors ligne"],
-        ["Gouvernance", "Compte de récompenses délégué à un DRep"],
+        ["Gouvernance", "Vote DRep du compte de récompenses délégué à Eternl (eternl.io)"],
       ],
       verifyTitle: "Vérifiez par vous-même",
+      verifyLinks: [
+        "Cardanoscan — pool, relais, blocs",
+        "Cexplorer — paramètres epoch par epoch",
+        "ADAPools — historique & saturation",
+      ],
+      drepLink: "Vote DRep du pool (Eternl) — Cardanoscan",
       pledgeTitle: "Pledge",
       pledgeText:
         "6 000 ADA de pledge déclarés, et un live pledge réellement détenu par l'opérateur (lu en direct ci-dessus). Nous affichons les deux chiffres : le pledge déclaré sera aligné publiquement le moment venu.",
@@ -134,6 +141,11 @@ export const ui = {
       poolIdLabel: "Pool ID (bech32) — cliquez pour copier",
       copy: "Copier",
       copied: "Copié ✓",
+      recommendedEyebrow: "Recommandé",
+      recommendedTitle: "Eternl (eternl.io)",
+      recommendedText:
+        "Le wallet que nous recommandons : open-source, web / mobile / extension navigateur, compatible Ledger et Trezor. C'est aussi le DRep auquel le compte de récompenses du pool a délégué son vote de gouvernance — vérifiable on-chain.",
+      recommendedCta: "Ouvrir eternl.io",
       walletsTitle: "Wallets compatibles",
       warningTitle: "Anti-arnaque",
       warningText:
@@ -167,12 +179,16 @@ export const ui = {
       pledgeTitle: "Pledge",
       pledgeText:
         "6 000 ADA de pledge déclarés on-chain. Le live pledge (ADA réellement détenus par l'opérateur) est affiché en direct sur la page d'accueil. L'alignement du pledge déclaré est prévu, sans date fixe à ce stade.",
+      veritreeTitle: "Soutien de l'opérateur à VERITREE",
+      veritreeText:
+        "L'opérateur de WILDR a personnellement soutenu le projet VERITREE (reforestation vérifiée on-chain sur Cardano) en achetant des tokens arbre : 1 ADA = 1 arbre planté, géolocalisé et suivi. Ce soutien relève de l'opérateur, pas du pool — le mécanisme de reverse donation voté par les délégateurs sera documenté ici dès son activation. Le détail vérifiable (montant, date, transaction) sera publié sur cette page.",
+      veritreeLinkLabel: "VERITREE × Cardano — impact hub",
     },
     legal: {
       title: "Mentions légales",
       editorTitle: "Éditeur",
       editorText:
-        "WILDR Ops (pseudonyme), Paris, France. Contact : Telegram t.me/getwildr.",
+        "WILDR Ops (pseudonyme), Toulouse, France. Contact : Telegram t.me/getwildr.",
       hostTitle: "Hébergement",
       hostText: "GitHub Pages — dépôt public github.com/getwildr/getwildr.github.io.",
       privacyTitle: "Confidentialité",
@@ -298,7 +314,7 @@ export const ui = {
       intro:
         "WILDR exists to give staking a purpose. With a 0% margin, the operator share — when the pool earns rewards — will be donated to organizations chosen by the delegators.",
       status:
-        "Current state: a commitment, mechanism being built with the community. No donation has been made to date; everything will be published on the Transparency page.",
+        "Current state: mechanism being built with the community; no donation made by the pool to date. Every donation will be published with its transaction hash on the Transparency page.",
       themesTitle: "Selected themes",
       proposeTitle: "An organization to suggest?",
       proposeText:
@@ -315,11 +331,18 @@ export const ui = {
         ["Block producer", "1 node, mainnet"],
         ["Relay", "1 relay + P2P topology"],
         ["Monitoring", "24/7"],
-        ["Hosting", "Bare-metal, Paris, France"],
+        ["Hosting", "Bare-metal, Toulouse, France"],
+        ["Operator", "Solo, based in Toulouse (FR)"],
         ["Keys", "Cold keys, offline backups"],
-        ["Governance", "Reward account delegated to a DRep"],
+        ["Governance", "Reward account DRep vote delegated to Eternl (eternl.io)"],
       ],
       verifyTitle: "Verify it yourself",
+      verifyLinks: [
+        "Cardanoscan — pool, relays, blocks",
+        "Cexplorer — epoch-by-epoch parameters",
+        "ADAPools — history & saturation",
+      ],
+      drepLink: "Pool DRep vote (Eternl) — Cardanoscan",
       pledgeTitle: "Pledge",
       pledgeText:
         "6,000 ADA declared pledge, and a live pledge actually held by the operator (read live on the homepage). We show both numbers: the declared pledge will be publicly aligned when the time comes.",
@@ -337,6 +360,11 @@ export const ui = {
       poolIdLabel: "Pool ID (bech32) — click to copy",
       copy: "Copy",
       copied: "Copied ✓",
+      recommendedEyebrow: "Recommended",
+      recommendedTitle: "Eternl (eternl.io)",
+      recommendedText:
+        "The wallet we recommend: open-source, web / mobile / browser extension, Ledger and Trezor compatible. It is also the DRep the pool's reward account delegated its governance vote to — verifiable on-chain.",
+      recommendedCta: "Open eternl.io",
       walletsTitle: "Compatible wallets",
       warningTitle: "Scam warning",
       warningText:
@@ -370,11 +398,15 @@ export const ui = {
       pledgeTitle: "Pledge",
       pledgeText:
         "6,000 ADA declared pledge on-chain. The live pledge (ADA actually held by the operator) is displayed live on the homepage. Aligning the declared pledge is planned, with no fixed date at this stage.",
+      veritreeTitle: "Operator's support for VERITREE",
+      veritreeText:
+        "The WILDR operator personally supported the VERITREE project (on-chain verified reforestation on Cardano) by buying tree tokens: 1 ADA = 1 planted tree, geo-tagged and monitored. This is the operator's own contribution, not the pool's — the delegator-voted reverse donation mechanism will be documented here once active. The verifiable details (amount, date, transaction) will be published on this page.",
+      veritreeLinkLabel: "VERITREE × Cardano — impact hub",
     },
     legal: {
       title: "Legal notice",
       editorTitle: "Publisher",
-      editorText: "WILDR Ops (pseudonym), Paris, France. Contact: Telegram t.me/getwildr.",
+      editorText: "WILDR Ops (pseudonym), Toulouse, France. Contact: Telegram t.me/getwildr.",
       hostTitle: "Hosting",
       hostText: "GitHub Pages — public repository github.com/getwildr/getwildr.github.io.",
       privacyTitle: "Privacy",
