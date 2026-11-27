@@ -14,6 +14,16 @@ const otherLang: Lang = lang === "fr" ? "en" : "fr";
 const otherHref = lang === "fr" ? `${SITE}/en${path}` : `${SITE}${path}`;
 const home = lang === "fr" ? "/" : "/en/";
 const anchor = (id: string) => (page === "home" ? `#${id}` : `${home}#${id}`);
+
+const links = [
+  { id: t.model.id, label: t.nav.model },
+  { id: t.yield.id, label: t.nav.yield },
+  { id: t.causes.id, label: t.nav.causes },
+  { id: t.infra.id, label: t.nav.infra },
+  { id: t.delegate.id, label: t.nav.delegate },
+  { id: t.faq.id, label: t.nav.faq },
+];
+const transparencyHref = lang === "fr" ? "/transparence/" : "/en/transparence/";
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
@@ -23,16 +33,28 @@ const anchor = (id: string) => (page === "home" ? `#${id}` : `${home}#${id}`);
       <span class="font-display text-lg font-700 tracking-tight">WILDR</span>
       <span class="hidden text-xs uppercase tracking-[0.2em] text-muted sm:inline">pool</span>
     </a>
-    <nav class="ml-auto flex items-center gap-1 overflow-x-auto" aria-label="Main">
-      <a class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text" href={anchor(t.model.id)}>{t.nav.model}</a>
-      <a class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text" href={anchor(t.yield.id)}>{t.nav.yield}</a>
-      <a class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text" href={anchor(t.causes.id)}>{t.nav.causes}</a>
-      <a class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text" href={anchor(t.infra.id)}>{t.nav.infra}</a>
-      <a class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text" href={anchor(t.delegate.id)}>{t.nav.delegate}</a>
-      <a class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text" href={anchor(t.faq.id)}>{t.nav.faq}</a>
-      <a class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text" href={lang === "fr" ? "/transparence/" : "/en/transparence/"}>{t.nav.transparency}</a>
+
+    <!-- navigation desktop -->
+    <nav class="ml-auto hidden items-center gap-1 md:flex" aria-label="Main">
+      {
+        links.map((l) => (
+          <a
+            class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text"
+            href={anchor(l.id)}
+          >
+            {l.label}
+          </a>
+        ))
+      }
+      <a
+        class="rounded px-2.5 py-1.5 text-sm text-muted transition-colors duration-150 hover:text-text"
+        href={transparencyHref}
+      >
+        {t.nav.transparency}
+      </a>
     </nav>
-    <div class="flex items-center gap-2">
+
+    <div class="ml-auto flex items-center gap-2 md:ml-0">
       <a
         href={otherHref}
         class="rounded border border-line px-2 py-1 text-xs uppercase tracking-wider text-muted transition-colors duration-150 hover:border-accent-dim hover:text-text"
@@ -43,10 +65,78 @@ const anchor = (id: string) => (page === "home" ? `#${id}` : `${home}#${id}`);
       </a>
       <a
         href={anchor(t.delegate.id)}
-        class="hidden rounded bg-accent px-3 py-1.5 text-sm font-semibold text-bg transition-colors duration-150 hover:bg-accent-dim sm:inline-block"
+        class="hidden rounded bg-accent px-3 py-1.5 text-sm font-semibold text-bg transition-colors duration-150 hover:bg-accent-dim md:inline-block"
       >
         {t.nav.cta}
       </a>
+      <!-- burger (mobile) -->
+      <button
+        id="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label={t.nav.menu}
+        class="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded text-text transition-colors duration-150 hover:bg-surface md:hidden"
+      >
+        <span class="bar bar-1 block h-0.5 w-5 bg-current"></span>
+        <span class="bar bar-2 block h-0.5 w-5 bg-current"></span>
+        <span class="bar bar-3 block h-0.5 w-5 bg-current"></span>
+      </button>
     </div>
   </div>
+
+  <!-- panneau mobile -->
+  <div id="mobile-nav" hidden class="border-t border-line bg-bg md:hidden">
+    <nav class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-3" aria-label="Mobile">
+      {
+        links.map((l) => (
+          <a
+            class="rounded px-2 py-2.5 text-base text-muted transition-colors duration-150 hover:bg-surface hover:text-text"
+            href={anchor(l.id)}
+          >
+            {l.label}
+          </a>
+        ))
+      }
+      <a
+        class="rounded px-2 py-2.5 text-base text-muted transition-colors duration-150 hover:bg-surface hover:text-text"
+        href={transparencyHref}
+      >
+        {t.nav.transparency}
+      </a>
+      <a
+        class="mt-2 rounded bg-accent px-3 py-2.5 text-center text-sm font-semibold text-bg transition-colors duration-150 hover:bg-accent-dim"
+        href={anchor(t.delegate.id)}
+      >
+        {t.nav.cta}
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const btn = document.getElementById("nav-toggle");
+    const panel = document.getElementById("mobile-nav");
+    if (btn && panel) {
+      const setOpen = (open: boolean) => {
+        btn.setAttribute("aria-expanded", String(open));
+        btn.classList.toggle("is-open", open);
+        panel.hidden = !open;
+      };
+      btn.addEventListener("click", () => {
+        setOpen(btn.getAttribute("aria-expanded") !== "true");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setOpen(false);
+      });
+      document.addEventListener("click", (e) => {
+        const target = e.target as Node;
+        if (!panel.hidden && !panel.contains(target) && !btn.contains(target)) setOpen(false);
+      });
+      panel.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => setOpen(false));
+      });
+      // hook de test : /#menu-open force l'ouverture (utile pour les captures d'écran)
+      if (window.location.hash === "#menu-open") setOpen(true);
+    }
+  </script>
 </header>

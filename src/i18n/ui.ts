@@ -12,6 +12,7 @@ export const ui = {
       faq: "FAQ",
       transparency: "Transparence",
       cta: "Déléguer",
+      menu: "Menu",
     },
     hero: {
       eyebrow: "Stake pool Cardano · Ticker WILDR",
@@ -240,6 +241,7 @@ export const ui = {
       faq: "FAQ",
       transparency: "Transparency",
       cta: "Delegate",
+      menu: "Menu",
     },
     hero: {
       eyebrow: "Cardano stake pool · Ticker WILDR",

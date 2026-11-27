@@ -98,6 +98,28 @@ body {
   }
 }
 
+/* ---- burger menu ---- */
+#nav-toggle .bar {
+  transition:
+    transform 150ms ease,
+    opacity 150ms ease;
+  transform-origin: center;
+}
+#nav-toggle.is-open .bar-1 {
+  transform: translateY(6px) rotate(45deg);
+}
+#nav-toggle.is-open .bar-2 {
+  opacity: 0;
+}
+#nav-toggle.is-open .bar-3 {
+  transform: translateY(-6px) rotate(-45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  #nav-toggle .bar {
+    transition: none;
+  }
+}
+
 /* ---- liens et cartes ---- */
 .card-link {
   transition:
