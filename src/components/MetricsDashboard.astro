@@ -1,6 +1,6 @@
 ---
 import { useTranslations, type Lang } from "@/i18n/ui";
-import { EXPLORERS, cardanoscanBlock } from "@/data/pool";
+import { EXPLORERS, poolPmBlock } from "@/data/pool";
 import { fetchPoolMetrics, formatMetrics } from "@/lib/metrics.server";
 
 interface Props {
@@ -102,7 +102,7 @@ const cards = [
         <p class="mt-2 text-sm leading-relaxed text-muted">{t.metrics.lastBlockCardText}</p>
         <a
           data-metric-link="block"
-          href={serverMetrics?.lastBlockHash ? cardanoscanBlock(serverMetrics.lastBlockHash) : EXPLORERS.cardanoscan}
+          href={serverMetrics?.lastBlockHash ? poolPmBlock(serverMetrics.lastBlockHash) : EXPLORERS.cardanoscan}
           rel="noopener"
           class="mt-2 inline-block text-sm font-semibold text-accent hover:underline"
         >

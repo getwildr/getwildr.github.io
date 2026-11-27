@@ -51,7 +51,7 @@ export const ui = {
       lastBlockCardTitle: "Dernier bloc produit",
       lastBlockCardText:
         "Même à faible stake, la loterie peut frapper : voici le dernier bloc minté par WILDR, vérifiable on-chain.",
-      lastBlockCardCta: "Voir le bloc sur Cardanoscan",
+      lastBlockCardCta: "Voir le bloc sur pool.pm",
     },
     model: {
       id: "model",
@@ -279,7 +279,7 @@ export const ui = {
       lastBlockCardTitle: "Last block minted",
       lastBlockCardText:
         "Even at low stake, the lottery can strike: here is the last block minted by WILDR, verifiable on-chain.",
-      lastBlockCardCta: "View the block on Cardanoscan",
+      lastBlockCardCta: "View the block on pool.pm",
     },
     model: {
       id: "model",

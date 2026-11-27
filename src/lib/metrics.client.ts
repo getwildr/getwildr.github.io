@@ -126,7 +126,7 @@ function render(m: Metrics, lang: string) {
     document
       .querySelectorAll<HTMLAnchorElement>("[data-metric-link='block']")
       .forEach((a) => {
-        a.href = `https://cardanoscan.io/block/${m.lastBlockHash}`;
+        a.href = `https://pool.pm/block/${m.lastBlockHash}`;
         a.classList.remove("skeleton");
       });
   }

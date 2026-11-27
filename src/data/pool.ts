@@ -31,7 +31,7 @@ export const VERITREE = {
   proof: "https://pool.pm/asset1y0at2fjxp3n3e2cchhry0cy672z5dghty33xlt",
 } as const;
 
-export const cardanoscanBlock = (hash: string) => `https://cardanoscan.io/block/${hash}`;
+export const poolPmBlock = (hash: string) => `https://pool.pm/block/${hash}`;
 
 export const SOCIALS = {
   telegram: "https://t.me/getwildr",
