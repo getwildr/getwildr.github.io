@@ -5,7 +5,7 @@ export const ui = {
   fr: {
     nav: {
       model: "Le modèle",
-      yield: "Pourquoi 0 % ?",
+      yield: "Rendement",
       causes: "Les causes",
       infra: "Infrastructure",
       delegate: "Déléguer",
@@ -238,7 +238,7 @@ export const ui = {
   en: {
     nav: {
       model: "The model",
-      yield: "Why 0%?",
+      yield: "Yield",
       causes: "Causes",
       infra: "Infrastructure",
       delegate: "Delegate",
